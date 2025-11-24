@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Taxiums4 - Taxi Utrecht</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Taxiums4 - 24/7 taxi service in Utrecht. Betrouwbaar, snel en scherp geprijsd. Bel of WhatsApp direct, of bereken uw ritprijs online."
+  />
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --primary: #f9b000;        /* taxi-geel */
+      --primary-dark: #d69200;
+      --bg-dark: #121212;
+      --bg-light: #f5f5f7;
+      --text-dark: #111827;
+      --text-muted: #6b7280;
+      --card-bg: #ffffff;
+      --border-radius: 14px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ---------- NAVBAR ---------- */
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.9),
+        rgba(0, 0, 0, 0.7)
+      );
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: #fff;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-text-main {
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      font-size: 1.1rem;
+    }
+
+    .brand-text-sub {
+      font-size: 0.75rem;
+      opacity: 0.8;
+      margin-top: -3px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    nav a {
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    nav a:hover {
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .nav-cta {
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #111827;
+      font-weight: 600;
+      font-size: 0.85rem;
+      box-shadow: 0 10px 26px rgba(249, 176, 0, 0.35);
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .nav-cta:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* ---------- HERO ---------- */
+
+    .hero {
+      min-height: 100vh;
+      padding-top: 72px; /* voor fixed header */
+      background-image: linear-gradient(
+          120deg,
+          rgba(0, 0, 0, 0.85),
+          rgba(0, 0, 0, 0.55)
+        ),
+        url("images/utrecht-night.png"); /* JOUW ACHTERGROND */
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #fff;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 3.5rem;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(17, 24, 39, 0.75);
+      font-size: 0.75rem;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(249, 176, 0, 0.4);
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.35);
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 4vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title span {
+      color: var(--primary);
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      max-width: 32rem;
+      color: #e5e7eb;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      font-size: 0.85rem;
+    }
+
+    .pill {
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      padding: 0.7rem 1.45rem;
+      border-radius: 999px;
+      border: none;
+      background: var(--primary);
+      color: #111827;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 14px 35px rgba(249, 176, 0, 0.5);
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      padding: 0.7rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(209, 213, 219, 0.7);
+      background: transparent;
+      color: #e5e7eb;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-ghost span.icon {
+      font-size: 1.1rem;
+    }
+
+    .hero-side-card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 18px;
+      padding: 1.5rem 1.4rem;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    .hero-side-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-side-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .hero-side-tag {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16);
+      color: #bbf7d0;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .hero-side-body {
+      font-size: 0.82rem;
+      color: #cbd5f5;
+      margin-bottom: 1rem;
+    }
+
+    .hero-side-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .metric {
+      padding: 0.65rem 0.75rem;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+    }
+
+    .metric-label {
+      font-size: 0.7rem;
+      color: #9ca3af;
+    }
+
+    .metric-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #f9fafb;
+    }
+
+    /* ---------- SECTIONS ---------- */
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+      background: var(--bg-light);
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    .section-heading {
+      margin-bottom: 1.5rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--primary-dark);
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      padding: 1.5rem 1.6rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .list-check {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+      margin-top: 0.6rem;
+      font-size: 0.95rem;
+    }
+
+    .list-check li::before {
+      content: "✔";
+      margin-right: 0.4rem;
+      color: var(--primary-dark);
+      font-size: 0.9rem;
+    }
+
+    .tarieven-list {
+      list-style: none;
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    .tarieven-list li {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .tarief-label {
+      color: var(--text-muted);
+    }
+
+    .tarief-bedrag {
+      font-weight: 600;
+    }
+
+    /* Calculator */
+
+    .calculator-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    form label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    form input,
+    form select {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+      margin-bottom: 0.9rem;
+      outline: none;
+      transition: border 0.15s, box-shadow 0.15s;
+    }
+
+    form input:focus,
+    form select:focus {
+      border-color: var(--primary-dark);
+      box-shadow: 0 0 0 3px rgba(249, 176, 0, 0.25);
+    }
+
+    .result {
+      margin-top: 0.5rem;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    /* Contact */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 2rem;
+    }
+
+    .contact-info p {
+      margin-bottom: 0.3rem;
+      font-size: 0.95rem;
+    }
+
+    .contact-highlight {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-small {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.6rem;
+    }
+
+    footer {
+      border-top: 1px solid #e5e7eb;
+      padding: 1.2rem 1.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #9ca3af;
+      background: #ffffff;
+    }
+
+    /* ---------- CHAT WIDGET ---------- */
+
+    .chat-button {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: #111827;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      z-index: 60;
+    }
+
+    .chat-window {
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      width: 300px;
+      max-width: calc(100% - 40px);
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 60;
+    }
+
+    .chat-header {
+      background: #111827;
+      color: #ffffff;
+      padding: 0.7rem 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .chat-header span {
+      font-weight: 500;
+    }
+
+    .chat-close {
+      cursor: pointer;
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    .chat-body {
+      padding: 0.75rem 0.9rem;
+      max-height: 260px;
+      overflow-y: auto;
+      font-size: 0.85rem;
+      background: #f9fafb;
+    }
+
+    .chat-msg {
+      margin-bottom: 0.5rem;
+      padding: 0.45rem 0.65rem;
+      border-radius: 12px;
+    }
+
+    .chat-msg.bot {
+      background: #e5e7eb;
+      align-self: flex-start;
+    }
+
+    .chat-msg.user {
+      background: var(--primary);
+      align-self: flex-end;
+    }
+
+    .chat-footer {
+      padding: 0.6rem 0.8rem 0.75rem;
+      background: #f3f4f6;
+    }
+
+    .chat-footer button {
+      width: 100%;
+      margin-top: 0.25rem;
+      padding: 0.5rem;
+      border-radius: 999px;
+      border: none;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .chat-footer .btn-call {
+      background: #111827;
+      color: #f9fafb;
+      margin-bottom: 0.3rem;
+    }
+
+    .chat-footer .btn-wa {
+      background: #25d366;
+      color: #ffffff;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-side-card {
+        max-width: 360px;
+        margin-inline: auto;
+      }
+
+      nav ul {
+        display: none; /* simpel: menu verbergen op mobiel */
+      }
+
+      .nav-container {
+        justify-content: space-between;
+      }
+
+      .two-column,
+      .calculator-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-inner {
+        padding-top: 2rem;
+      }
+
+      .hero-title {
+        font-size: 2.1rem;
+      }
+
+      main {
+        padding-inline: 1.1rem;
+      }
+
+      .card {
+        padding-inline: 1.25rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-logo">T4</div>
+        <div>
+          <div class="brand-text-main">Taxiums4</div>
+          <div class="brand-text-sub">Taxi Utrecht &amp; Regio</div>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#over">Over</a></li>
+          <li><a href="#tarieven">Tarieven</a></li>
+          <li><a href="#calculator">Ritprijs</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a class="nav-cta" href="tel:+31640014198">
+        Bel taxi
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          <span>24/7 taxi in Utrecht & omgeving</span>
+        </div>
+
+        <h1 class="hero-title">
+          Snel en veilig op weg met <span>Taxiums4</span>.
+        </h1>
+        <p class="hero-subtitle">
+          Uw betrouwbare taxi in regio Utrecht. Van station naar hotel, van
+          ziekenhuis tot luchthaven – wij brengen u comfortabel waar u moet zijn.
+        </p>
+
+        <div class="hero-highlights">
+          <div class="pill">✔ Vaste en eerlijke tarieven</div>
+          <div class="pill">✔ Pin &amp; contant betalen</div>
+          <div class="pill">✔ Professionele chauffeurs</div>
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="document.getElementById('calculator').scrollIntoView({behavior:'smooth'})">
+            Bereken uw ritprijs
+          </button>
+          <a class="btn-ghost" href="tel:+31640014198">
+            <span class="icon">📞</span>
+            Bel nu: 06 4001 4198
+          </a>
+          <a class="btn-ghost" href="https://wa.me/31640014198" target="_blank" rel="noopener">
+            <span class="icon">💬</span>
+            WhatsApp reservering
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero-side-card">
+        <div class="hero-side-header">
+          <div class="hero-side-title">Direct een taxi nodig?</div>
+          <div class="hero-side-tag">Binnen enkele minuten reactie</div>
+        </div>
+        <div class="hero-side-body">
+          Bel of stuur een WhatsApp-bericht voor een snelle reservering in
+          Utrecht en omgeving.
+        </div>
+        <div class="hero-side-grid">
+          <div class="metric">
+            <div class="metric-label">Telefoon</div>
+            <div class="metric-value">+31 6 4001 4198</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">WhatsApp</div>
+            <div class="metric-value">Klik op de groene knop</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Werkgebied</div>
+            <div class="metric-value">Utrecht & regio</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Beschikbaar</div>
+            <div class="metric-value">24/7</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main>
+    <!-- OVER -->
+    <section id="over">
+      <div class="section-heading">
+        <div class="section-eyebrow">Over Taxiums4</div>
+        <h2 class="section-title">Professionele taxiservice in Utrecht</h2>
+        <p class="section-subtitle">
+          Taxiums4 biedt betrouwbaar en comfortabel vervoer voor al uw ritten:
+          zakelijk, privé, ziekenhuisbezoek, uitgaan of luchthavenvervoer.
+        </p>
+      </div>
+
+      <div class="two-column">
+        <div>
+          <p>
+            Onze chauffeurs kennen Utrecht en de omliggende regio door en door.
+            We zorgen dat u op tijd, veilig en ontspannen op uw bestemming
+            aankomt. Geen verrassingen: u weet vooraf waar u aan toe bent.
+          </p>
+
+          <ul class="list-check">
+            <li>Altijd een nette, schone taxi</li>
+            <li>Vriendelijke, ervaren chauffeurs</li>
+            <li>Vaste prijsafspraak mogelijk</li>
+            <li>Ook voor groepsvervoer en speciale verzoeken</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:0.6rem;">Waarom kiezen voor Taxiums4?</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.7rem;">
+            De combinatie van service, betrouwbaarheid en scherpe tarieven maakt
+            ons de ideale taxi-partner in Utrecht.
+          </p>
+          <ul class="list-check">
+            <li>24/7 bereikbaar – ook in de nacht</li>
+            <li>Snelle ophaaltijd in Utrecht stad</li>
+            <li>PIN, creditcard en contant mogelijk</li>
+            <li>Airportservice naar o.a. Schiphol, Eindhoven, Rotterdam</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TARIeVEN -->
+    <section id="tarieven">
+      <div class="section-heading">
+        <div class="section-eyebrow">Tarieven</div>
+        <h2 class="section-title">Eerlijke en transparante prijzen</h2>
+        <p class="section-subtitle">
+          Onderstaande prijzen zijn een indicatie. Met onze calculator kunt u
+          eenvoudig uw ritprijs berekenen.
+        </p>
+      </div>
+
+      <div class="two-column">
+        <div class="card">
+          <h3 style="margin-bottom:0.8rem;">Standaard taxi</h3>
+          <ul class="tarieven-list">
+            <li>
+              <span class="tarief-label">Starttarief</span>
+              <span class="tarief-bedrag">€ 3,00</span>
+            </li>
+            <li>
+              <span class="tarief-label">Prijs per km</span>
+              <span class="tarief-bedrag">€ 2,10</span>
+            </li>
+            <li>
+              <span class="tarief-label">Wachttarief per minuut</span>
+              <span class="tarief-bedrag">€ 0,45</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:0.8rem;">Airport & speciale ritten</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.5rem;">
+            Voor luchthavenvervoer en langere ritten hanteren wij scherpe
+            vaste tarieven.
+          </p>
+          <ul class="list-check">
+            <li>Vaste prijs naar/van Schiphol mogelijk</li>
+            <li>Zakelijke accounts op aanvraag</li>
+            <li>Retourrit korting mogelijk</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALCULATOR -->
+    <section id="calculator">
+      <div class="section-heading">
+        <div class="section-eyebrow">Ritprijs berekenen</div>
+        <h2 class="section-title">Bereken direct uw ritprijs</h2>
+        <p class="section-subtitle">
+          Vul hieronder de afstand in of kies een rit van stad naar stad. U
+          krijgt direct een indicatie van de ritprijs met Taxiums4.
+        </p>
+      </div>
+
+      <div class="calculator-grid">
+        <!-- Afstand-calculator -->
+        <div class="card">
+          <h3 style="margin-bottom:0.8rem;">Bereken op basis van afstand</h3>
+          <form id="calc-form">
+            <label for="afstand">Afstand (in km)</label>
+            <input type="number" id="afstand" min="0" step="0.1" value="7" />
+
+            <label for="starttarief">Starttarief (€)</label>
+            <input type="number" id="starttarief" min="0" step="0.1" value="3.0" />
+
+            <label for="prijsPerKm">Prijs per km (€)</label>
+            <input type="number" id="prijsPerKm" min="0" step="0.01" value="2.10" />
+
+            <button type="submit" class="btn-primary" style="margin-top:0.3rem;">
+              Bereken ritprijs
+            </button>
+
+            <p class="result" id="resultaat">Totale ritprijs: € 0,00</p>
+          </form>
+        </div>
+
+        <!-- Stad-naar-stad -->
+        <div class="card">
+          <h3 style="margin-bottom:0.8rem;">Stad naar stad (automatisch)</h3>
+
+          <label for="vanStad">Van</label>
+          <select id="vanStad">
+            <option value="Utrecht">Utrecht</option>
+            <option value="Amsterdam">Amsterdam</option>
+            <option value="Rotterdam">Rotterdam</option>
+            <option value="Den Haag">Den Haag</option>
+            <option value="Schiphol">Schiphol</option>
+          </select>
+
+          <label for="naarStad">Naar</label>
+          <select id="naarStad">
+            <option value="Schiphol">Schiphol</option>
+            <option value="Amsterdam">Amsterdam</option>
+            <option value="Rotterdam">Rotterdam</option>
+            <option value="Den Haag">Den Haag</option>
+            <option value="Utrecht">Utrecht</option>
+          </select>
+
+          <button class="btn-primary" id="berekenStadRit">
+            Bereken stad-rit
+          </button>
+
+          <p class="result" id="stadResultaat">
+            Totale ritprijs: kies eerst steden.
+          </p>
+
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.8rem;">
+            Afstanden zijn gebaseerd op gemiddelde route. Voor exacte prijs kunt
+            u altijd bellen of WhatsAppen.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-heading">
+        <div class="section-eyebrow">Contact</div>
+        <h2 class="section-title">Reserveer nu uw taxi</h2>
+        <p class="section-subtitle">
+          Bel of WhatsApp ons direct. Voor vaste klanten en zakelijke ritten
+          kunnen we werken met maatwerkafspraken.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="card contact-info">
+          <div class="contact-highlight">📞 +31 6 4001 4198</div>
+          <p>Bel of WhatsApp voor directe reserveringen.</p>
+          <p><strong>Telefoon:</strong> <a href="tel:+31640014198">0031 6 4001 4198</a></p>
+          <p>
+            <strong>WhatsApp:</strong>
+            <a href="https://wa.me/31640014198" target="_blank" rel="noopener">
+              Klik hier om chat te starten
+            </a>
+          </p>
+          <p><strong>E-mail:</strong> info@taxiums4.nl</p>
+          <p><strong>Gebied:</strong> Utrecht & omgeving</p>
+          <p><strong>Openingstijden:</strong> 24 uur per dag, 7 dagen per week</p>
+          <p class="contact-small">
+            Geef bij reservering uw naam, ophaaladres, bestemming, aantal
+            personen en gewenste vertrektijd door.
+          </p>
+        </div>
+
+        <div>
+          <p>
+            Wilt u een vaste prijs voor regelmatig woon-werkverkeer of zakelijk
+            vervoer? Neem dan contact op voor een vrijblijvende offerte.
+          </p>
+          <p style="margin-top:0.6rem;">
+            Met Taxiums4 reist u comfortabel, veilig en zonder verrassingen.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Taxiums4 – Taxi Utrecht. Alle rechten voorbehouden.
+  </footer>
+
+  <!-- CHAT WIDGET -->
+  <div class="chat-button" id="chatButton" aria-label="Chat met Taxiums4">
+    💬
+  </div>
+
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+      <span>Taxiums4 Chat</span>
+      <span class="chat-close" id="chatClose">✕</span>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="chat-msg bot">
+        Hallo! 👋 Waarmee kan ik u helpen?<br />
+        U kunt direct bellen of via WhatsApp reserveren.
+      </div>
+    </div>
+    <div class="chat-footer">
+      <button class="btn-call" onclick="window.location.href='tel:+31640014198'">
+        📞 Bel Taxiums4
+      </button>
+      <button class="btn-wa" onclick="window.open('https://wa.me/31640014198','_blank')">
+        💬 WhatsApp reservering
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // jaar in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // simpele ritprijs-calculator
+    document
+      .getElementById("calc-form")
+      .addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const afstand = parseFloat(
+          document.getElementById("afstand").value.replace(",", ".")
+        );
+        const start = parseFloat(
+          document.getElementById("starttarief").value.replace(",", ".")
+        );
+        const perKm = parseFloat(
+          document.getElementById("prijsPerKm").value.replace(",", ".")
+        );
+
+        if (isNaN(afstand) || isNaN(start) || isNaN(perKm)) {
+          document.getElementById("resultaat").textContent =
+            "Vul alle velden correct in.";
+          return;
+        }
+
+        const totaal = start + afstand * perKm;
+        document.getElementById("resultaat").textContent =
+          "Totale ritprijs: € " + totaal.toFixed(2).replace(".", ",");
+      });
+
+    // eenvoudige stad-naar-stad afstanden (in km)
+    const stadAfstanden = {
+      "Utrecht-Amsterdam": 45,
+      "Utrecht-Rotterdam": 60,
+      "Utrecht-Den Haag": 70,
+      "Utrecht-Schiphol": 48,
+      "Amsterdam-Utrecht": 45,
+      "Rotterdam-Utrecht": 60,
+      "Den Haag-Utrecht": 70,
+      "Schiphol-Utrecht": 48,
+      "Amsterdam-Schiphol": 18,
+      "Schiphol-Amsterdam": 18,
+      "Rotterdam-Schiphol": 60,
+      "Schiphol-Rotterdam": 60,
+      "Den Haag-Schiphol": 45,
+      "Schiphol-Den Haag": 45
+    };
+
+    document
+      .getElementById("berekenStadRit")
+      .addEventListener("click", function () {
+        const van = document.getElementById("vanStad").value;
+        const naar = document.getElementById("naarStad").value;
+        const key = van + "-" + naar;
+
+        if (van === naar) {
+          document.getElementById("stadResultaat").textContent =
+            "Vertrek- en aankomststad mogen niet hetzelfde zijn.";
+          return;
+        }
+
+        const afstand = stadAfstanden[key];
+        if (!afstand) {
+          document.getElementById("stadResultaat").textContent =
+            "Geen afstand gevonden voor deze combinatie. Bel ons voor een prijs.";
+          return;
+        }
+
+        const starttarief = 3.0;
+        const prijsPerKm = 2.1;
+        const totaal = starttarief + afstand * prijsPerKm;
+
+        document.getElementById("stadResultaat").textContent =
+          "Afstand: " +
+          afstand +
+          " km – Totale ritprijs: € " +
+          totaal.toFixed(2).replace(".", ",");
+      });
+
+    // Chat widget
+    const chatButton = document.getElementById("chatButton");
+    const chatWindow = document.getElementById("chatWindow");
+    const chatClose = document.getElementById("chatClose");
+
+    chatButton.addEventListener("click", () => {
+      chatWindow.style.display =
+        chatWindow.style.display === "flex" ? "none" : "flex";
+    });
+
+    chatClose.addEventListener("click", () => {
+      chatWindow.style.display = "none";
+    });
+  </script>
+</body>
+</html>
